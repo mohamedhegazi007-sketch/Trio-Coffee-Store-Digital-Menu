@@ -1,0 +1,570 @@
+/* * TRIO LUXURY CAFE - MAIN STYLESHEET
+ * Theme: Deep Burgundy (#410606) & Gold (#b58e4f) & Beige (#f4ddb8)
+ * Update: Full Screen Hero, Smooth Scroll & Pollofritta Footer
+ */
+
+/* =========================================
+   1. المتغيرات وألوان الهوية (Identity Colors)
+   ========================================= */
+:root {
+    /* 1. الألوان الأساسية */
+    --brand-primary: #410606;   /* اللون الرئيسي للخلفيات (نبيتي غامق) */
+    --brand-border: #b58e4f;    /* لون الإطارات والذهبي (ذهبي) */
+    --brand-inner: #f4ddb8;     /* لون خلفية الكروت (بيج فاتح) */
+    
+    /* 2. ألوان النصوص */
+    --text-global: #FFFFFF;     /* لون النص العام (أبيض) */
+    --text-dark: #000000;       /* لون النص داخل الكروت والقائمة (أسود) */
+    
+    /* 3. ألوان مساعدة */
+    --overlay-bg: rgba(65, 6, 6, 0.8);
+    
+    /* 4. الأبعاد */
+    --container-width: 1200px;
+    --radius: 16px;
+}
+
+/* === إعدادات الصفحة الأساسية === */
+html {
+    scroll-behavior: smooth; /* سكرول ناعم عند الضغط على الروابط */
+}
+
+/* ضبط المسافة لقسم القائمة الرئيسي لعدم اختفاء العنوان تحت الهيدر */
+#homeNavGrid {
+    scroll-margin-top: 100px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    background-color: var(--brand-primary); /* خلفية كل الصفحات */
+    color: var(--text-global);              /* النص العام أبيض */
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: 0;
+    direction: rtl;
+    background-image: radial-gradient(#5a0a0a 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    background-blend-mode: overlay;
+}
+
+h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; transition: 0.3s; color: inherit; }
+button { transition: 0.3s; cursor: pointer; border: none; font-family: inherit; }
+
+/* =========================================
+   2. الهيدر الثابت (Fixed Header)
+   ========================================= */
+.fixed-header {
+    position: fixed; top: 0; left: 0; width: 100%; height: 75px;
+    background-color: rgba(65, 6, 6, 0.95);
+    border-bottom: 2px solid var(--brand-border);
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.header-container {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 20px; height: 100%; max-width: var(--container-width); margin: 0 auto;
+}
+
+.burger-btn { background: transparent; display: flex; flex-direction: column; gap: 6px; }
+.burger-btn span {
+    display: block; width: 28px; height: 3px;
+    background-color: var(--brand-border);
+    border-radius: 4px;
+}
+
+.text-logo { text-align: center; display: flex; flex-direction: column; }
+.logo-main {
+    font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900;
+    color: var(--text-global);
+    line-height: 1; letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+.logo-sub {
+    font-size: 0.65rem; color: #fff; opacity: 0.9;
+    letter-spacing: 3px; font-weight: 700; margin-top: 4px; text-transform: uppercase;
+}
+
+.header-cart { font-size: 1.3rem; position: relative; cursor: pointer; color: var(--brand-border); }
+#headerCartCount { font-size: 0.9rem; font-weight: 700; color: #fff; }
+
+/* =========================================
+   3. البانر الرئيسي (Full Screen Hero Section)
+   ========================================= */
+.hero-banner {
+    width: 100%;
+    /* ملء ارتفاع الشاشة ناقص ارتفاع الهيدر */
+    height: calc(100vh - 75px);
+    
+    background-image: url('../images/ui/Bak.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    
+    margin-top: 75px; /* مسافة الهيدر */
+    border-bottom: 3px solid var(--brand-border);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* طبقة تعتيم */
+}
+
+.banner-content {
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    z-index: 5;
+}
+
+.banner-title {
+    /* حجم خط متجاوب (كبير جداً للشاشات الكبيرة) */
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--text-global);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.8);
+    line-height: 1.2;
+}
+
+.banner-subtitle {
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.banner-btn {
+    display: inline-block;
+    background-color: var(--brand-border);
+    color: var(--brand-primary);
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.3rem;
+    transition: 0.4s;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.banner-btn:hover {
+    transform: scale(1.1);
+    background-color: #fff;
+    color: var(--brand-primary);
+}
+
+@media (max-width: 768px) {
+    /* في الموبايل، نضمن أن البانر يملأ الشاشة أيضاً */
+    .hero-banner { height: calc(100vh - 75px); min-height: 400px; }
+    .banner-subtitle { font-size: 1rem; margin-bottom: 30px; }
+    .banner-btn { padding: 15px 40px; font-size: 1.1rem; }
+}
+
+/* =========================================
+   4. القائمة الجانبية (Sidebar)
+   ========================================= */
+.sidebar-menu {
+    position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+    background-color: var(--brand-inner);
+    z-index: 1100;
+    transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; border-left: 2px solid var(--brand-border);
+}
+.sidebar-menu.active { right: 0; }
+
+.sidebar-header {
+    padding: 25px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(181, 142, 79, 0.1);
+    border-bottom: 1px solid var(--brand-border);
+}
+.sidebar-title { color: var(--text-dark); margin: 0; font-size: 1.4rem; font-weight: 800; }
+.close-sidebar { background: transparent; font-size: 2.2rem; color: var(--brand-primary); line-height: 1; }
+
+.sidebar-nav { overflow-y: auto; padding: 20px 0; }
+
+.sidebar-link {
+    display: block; padding: 18px 30px; 
+    color: var(--text-dark);
+    font-weight: 700;
+    border-bottom: 1px solid rgba(0,0,0,0.05); font-family: 'Playfair Display', serif; font-size: 1.1rem;
+}
+.sidebar-link:hover {
+    background-color: rgba(65, 6, 6, 0.1);
+    color: var(--brand-primary);
+    padding-right: 40px;
+}
+
+.sidebar-divider {
+    height: 1px; background-color: var(--brand-border); margin: 8px 25px; opacity: 0.6;
+}
+
+.sidebar-link.sub-link {
+    font-size: 0.95rem; padding: 12px 30px;
+    color: var(--text-dark);
+    font-weight: 500; border-bottom: none; font-family: 'Montserrat', sans-serif;
+}
+.sidebar-link.sub-link:hover {
+    padding-right: 35px; color: var(--brand-primary); background-color: rgba(65, 6, 6, 0.05);
+}
+
+.overlay-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); z-index: 1050;
+    display: none; opacity: 0; transition: opacity 0.3s;
+}
+.overlay-bg.active { display: block; opacity: 1; }
+
+/* =========================================
+   5. المنيو والكروت (Menu Grid)
+   ========================================= */
+.menu-container { max-width: var(--container-width); margin: 60px auto 40px; padding: 0 20px; }
+.category-section { margin-bottom: 70px; animation: fadeIn 0.8s forwards; scroll-margin-top: 100px; }
+
+.section-header { text-align: center; margin-bottom: 40px; position: relative; }
+.section-title {
+    color: var(--text-global);
+    font-size: 2.4rem; display: inline-block;
+    padding-bottom: 15px; border-bottom: 3px double var(--brand-border);
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+.item-card {
+    background: var(--brand-inner);
+    border: 2px solid var(--brand-border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all 0.4s ease; position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    color: var(--text-dark);
+}
+.item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(181, 142, 79, 0.2);
+}
+.item-card.dimmed { opacity: 0.6; pointer-events: none; filter: grayscale(90%); }
+
+.card-image-wrapper { height: 220px; overflow: hidden; position: relative; border-bottom: 1px solid var(--brand-border); }
+.item-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.item-card:hover .item-img { transform: scale(1.08); }
+
+.item-content { padding: 25px; }
+.item-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+
+.item-name { 
+    font-size: 1.3rem; 
+    color: var(--text-dark);
+    font-weight: 800; font-family: 'Playfair Display', serif; 
+}
+.item-price { 
+    color: #8B4513;
+    font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 900; white-space: nowrap; 
+}
+.item-desc { 
+    font-size: 0.9rem; 
+    color: #333;
+    margin-bottom: 18px; line-height: 1.5; 
+}
+
+.size-selector {
+    display: flex; gap: 8px; margin-bottom: 20px; padding: 12px 0;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+}
+.size-btn {
+    background: transparent; border: 1px solid var(--text-dark); color: var(--text-dark);
+    padding: 6px 14px; font-size: 0.8rem; border-radius: 50px; font-weight: 600;
+}
+.size-btn.active {
+    background: var(--text-dark); color: var(--brand-inner); border-color: var(--text-dark);
+}
+
+.add-to-cart-btn {
+    width: 100%; background-color: transparent;
+    border: 2px solid var(--brand-primary); 
+    color: var(--brand-primary);
+    padding: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;
+    border-radius: 50px;
+}
+.add-to-cart-btn:hover {
+    background-color: var(--brand-primary); color: #fff;
+}
+.add-to-cart-btn.disabled { border-color: #777; color: #777; cursor: not-allowed; background: transparent; }
+
+/* =========================================
+   6. الصفحة الرئيسية (Home Page Grid)
+   ========================================= */
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 25px 0; }
+
+.category-card {
+    position: relative; height: 280px; border-radius: 20px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); transition: transform 0.4s ease;
+    text-decoration: none; display: block; border: 2px solid var(--brand-border);
+}
+.category-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(181, 142, 79, 0.3); border-color: #fff; }
+
+.cat-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, rgba(65, 6, 6, 0.95) 0%, rgba(65, 6, 6, 0.4) 60%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; text-align: center;
+}
+.cat-title {
+    color: var(--brand-border); font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900;
+    margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px;
+}
+.cat-subtitle { color: #fff; font-size: 0.9rem; font-weight: 500; opacity: 0.9; }
+.cat-arrow {
+    margin-top: 15px; width: 45px; height: 45px; background: var(--brand-border); color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; margin-left: auto; margin-right: auto; font-size: 1.4rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   7. شاشة الترحيب (Welcome Modal)
+   ========================================= */
+.welcome-modal { display: flex; z-index: 3000; }
+.welcome-box { 
+    max-width: 480px; 
+    background: var(--brand-inner);
+    padding: 50px 30px; border: 2px solid var(--brand-border); 
+}
+.welcome-header { text-align: center; margin-bottom: 30px; }
+.welcome-title { color: var(--brand-primary); font-size: 2.2rem; margin-bottom: 10px; }
+.welcome-text { color: var(--text-dark); font-size: 1.1rem; }
+.welcome-options { display: flex; flex-direction: column; gap: 18px; }
+.welcome-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #fff; border: 2px solid rgba(181, 142, 79, 0.3); padding: 25px; border-radius: 16px;
+    color: var(--text-dark); transition: 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+.welcome-btn span:first-child { font-size: 2.5rem; margin-bottom: 8px; }
+.welcome-btn span:nth-child(2) { font-weight: 800; font-size: 1.3rem; color: var(--brand-primary); }
+.welcome-btn small { color: #666; font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+.welcome-btn:hover { border-color: var(--brand-primary); transform: translateY(-4px); background: #fff8f0; }
+
+/* =========================================
+   8. أدوات مساعدة (Utilities)
+   ========================================= */
+.no-decoration { text-decoration: none; }
+.text-center { text-align: center; }
+.loading-container { text-align: center; padding: 120px 0; color: var(--brand-border); font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+.hidden { display: none !important; }
+
+/* رسائل Toast */
+.toast-msg {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--brand-inner); color: var(--text-dark); padding: 12px 30px; border-radius: 40px; font-weight: 700;
+    opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 2000; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid var(--brand-border);
+}
+.toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================
+   9. السلة العائمة والمودال
+   ========================================= */
+.floating-cart {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    width: 92%; max-width: 420px;
+    background: var(--brand-inner);
+    color: var(--text-dark);
+    padding: 15px 30px; border-radius: 60px; display: none;
+    justify-content: space-between; align-items: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1000; border: 2px solid var(--brand-border);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.floating-cart.pop-in { transform: translateX(-50%) translateY(0); }
+
+.cart-info { display: flex; flex-direction: column; }
+.cart-total { font-weight: 900; font-size: 1.1rem; color: var(--brand-primary); }
+.cart-label { font-size: 0.75rem; font-weight: 600; opacity: 0.8; letter-spacing: 1px; }
+
+.cart-count-wrapper { display: flex; align-items: center; gap: 10px; }
+.cart-count {
+    background: var(--brand-primary); color: #fff; width: 32px; height: 32px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900;
+}
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
+    z-index: 2000; display: none; align-items: center; justify-content: center; animation: fadeIn 0.3s;
+}
+
+.modal-box {
+    background: var(--brand-inner);
+    width: 90%; max-width: 500px; padding: 35px;
+    border-radius: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); position: relative;
+    max-height: 90vh; overflow-y: auto; color: var(--text-dark);
+    border: 2px solid var(--brand-border);
+}
+
+.close-btn {
+    position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.1); width: 40px; height: 40px;
+    border-radius: 50%; border: none; color: var(--text-dark); font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+}
+.modal-title { color: var(--brand-primary); text-align: center; margin-bottom: 30px; font-weight: 900; font-size: 1.8rem; }
+
+.cart-items-list {
+    background: #fff; padding: 20px; border-radius: 16px;
+    margin-bottom: 25px; max-height: 250px; overflow-y: auto;
+    border: 1px solid var(--brand-border);
+}
+.cart-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #ccc; }
+.cart-item-info span { display: block; font-weight: 700; color: var(--text-dark); }
+.cart-item-info small { color: var(--brand-primary); font-size: 0.9rem; font-weight: 600; }
+
+.cart-item-controls button {
+    background: var(--brand-primary); color: #fff; border: none;
+    width: 28px; height: 28px; border-radius: 50%; font-size: 1.1rem; line-height: 1;
+}
+.cart-item-controls span { margin: 0 12px; font-weight: 800; font-size: 1.1rem; color: var(--text-dark); }
+
+.cart-total-row {
+    margin-top: 20px; padding-top: 15px; border-top: 2px solid var(--brand-primary);
+    display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 900; color: var(--brand-primary);
+}
+
+.service-type-selector { display: flex; background: rgba(0,0,0,0.05); padding: 6px; border-radius: 50px; margin-bottom: 25px; }
+.service-btn {
+    flex: 1; background: transparent; border: none; color: var(--text-dark);
+    padding: 12px; border-radius: 50px; font-weight: 700; opacity: 0.7;
+}
+.service-btn.active {
+    background: var(--brand-primary); color: #fff; opacity: 1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.luxury-input {
+    width: 100%; background: #fff; border: 1px solid #ccc; border-radius: 12px;
+    color: var(--text-dark); padding: 14px; margin-bottom: 18px; font-family: inherit; font-size: 1rem;
+    transition: 0.3s;
+}
+.luxury-input:focus { border-color: var(--brand-primary); outline: none; box-shadow: 0 0 0 3px rgba(65, 6, 6, 0.2); }
+label { display: block; margin-bottom: 8px; color: var(--text-dark); font-weight: 700; font-size: 0.95rem; }
+
+.whatsapp-btn {
+    width: 100%; background-color: #25D366; color: white; border: none; padding: 16px; font-size: 1.2rem;
+    font-weight: 800; border-radius: 50px; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+.whatsapp-btn:hover { background-color: #128C7E; transform: translateY(-3px); }
+
+/* =========================================
+   10. الفوتر (Footer) - Pollofritta Style
+   ========================================= */
+.main-footer {
+    /* خلفية داكنة جداً */
+    background-color: #1a0505; 
+    padding: 50px 20px 100px; /* مساحة سفلية للزر العائم */
+    border-top: 4px solid var(--brand-border);
+    text-align: center;
+    color: #fff;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+/* العنوان الذهبي */
+.footer-title {
+    color: var(--brand-border); /* ذهبي */
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+/* قائمة الأرقام */
+.footer-contact-list {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 30px; align-items: center;
+}
+
+.contact-row {
+    color: #eee;
+    font-size: 1.1rem;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 500; transition: 0.3s;
+}
+.contact-row:hover { color: var(--brand-border); }
+.contact-row .icon { color: var(--brand-border); font-size: 1.2rem; }
+
+/* زر الفيسبوك الأزرق */
+.fb-btn {
+    background-color: #3b5998; /* لون فيسبوك الرسمي */
+    color: white;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(59, 89, 152, 0.4);
+    font-family: 'Montserrat', sans-serif;
+}
+.fb-btn:hover { background-color: #2d4373; transform: translateY(-2px); }
+.fb-icon { font-weight: 900; font-size: 1.2rem; }
+
+/* الخط الفاصل */
+.footer-divider {
+    height: 1px;
+    background-color: rgba(255,255,255,0.1);
+    width: 80%; max-width: 400px;
+    margin: 0 auto 30px;
+}
+
+/* قسم المطور */
+.dev-role {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.dev-name {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: 1.5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* زر الواتساب (الشكل البيضاوي الأخضر) */
+.wa-pill {
+    border: 1px solid #25D366;
+    color: #25D366;
+    padding: 8px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: sans-serif;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.wa-pill:hover {
+    background-color: #25D366;
+    color: #000;
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+}

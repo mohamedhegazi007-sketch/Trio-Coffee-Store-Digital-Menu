@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="TRIO Cafe - حلويات ومخبوزات">
+    <meta name="theme-color" content="#D2B499">
+    <title>TRIO | حلويات ومخبوزات</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="icon" type="image/png" href="assets/images/ui/logo.png">
+    <meta name="google-site-verification" content="QabrKc9V2Fs5UwyXRUtvF_LyeWZsC4ij_v4wdZbFykE" />
+</head>
+
+<body>
+
+    <header class="fixed-header">
+        <div class="header-container">
+            <button class="burger-btn" onclick="toggleSidebar()">
+                <span></span><span></span><span></span>
+            </button>
+
+            <a href="index.html" class="text-logo no-decoration">
+                <span class="logo-main">TRIO</span>
+                <span class="logo-sub">DESSERTS & BAKERY</span>
+            </a>
+
+            <div class="header-cart" onclick="openCartModal()">
+                🛍️ <span id="headerCartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <h3 class="sidebar-title">القائمة</h3>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNavLinks">
+            <a href="index.html" class="sidebar-link">🏠 الرئيسية</a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="#ice-cream" class="sidebar-link sub-link" onclick="toggleSidebar()">🍦 آيس كريم</a>
+            <a href="#dessert" class="sidebar-link sub-link" onclick="toggleSidebar()">🍰 حلويات وكيك</a>
+            <a href="#bakery" class="sidebar-link sub-link" onclick="toggleSidebar()">🥐 بيكري</a>
+            <a href="#extras" class="sidebar-link sub-link" onclick="toggleSidebar()">✨ إضافات</a>
+        </nav>
+    </aside>
+    <div class="overlay-bg" id="overlayBg" onclick="toggleSidebar()"></div>
+
+    <main class="menu-container" id="multiCategoryGrid">
+        <div class="loading-container">
+            <p class="loading-state">جاري تحضير الحلويات...</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+
+            <h3 class="footer-title brand-font">تريو كافيه - TRIO Cafe</h3>
+
+            <div class="footer-contact-list">
+                <a href="tel:01555015423" class="contact-row">
+                    <span class="icon">📞</span> فرع ابوحمص: 01555015423
+                </a>
+            </div>
+
+            <a href="https://www.facebook.com/profile.php?id=61586209793295&sk=reels_tab" target="_blank"
+                class="fb-btn">
+                <span class="fb-icon">f</span> تابعنا على فيسبوك
+            </a>
+
+            <div class="footer-divider"></div>
+
+            <div class="dev-credit">
+                <p class="dev-role">DESIGNED & DEVELOPED BY</p>
+                <p class="dev-name">MOHAMED HEGAZI</p>
+                <a href="https://wa.me/201061106815" target="_blank" class="wa-pill">
+                    201061106815+ <span class="wa-icon">💬</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-cart" id="floatingCart" onclick="openCartModal()">
+        <div class="cart-info">
+            <span class="cart-label">إتمام الطلب</span>
+            <span id="cartTotal" class="cart-total">0 EGP</span>
+        </div>
+        <div class="cart-count-wrapper">
+            <span id="cartCount" class="cart-count">0</span>
+            <span class="cart-icon">🛍️</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 class="modal-title brand-font">ملخص الطلب</h2>
+            
+            <div id="cartItemsList" class="cart-items-list"></div>
+            
+            <div class="service-type-selector hidden">
+                <button class="service-btn" onclick="toggleService('dine-in')">صالة</button>
+                <button class="service-btn" onclick="toggleService('pickup')">حجز مسبق</button>
+                <button class="service-btn" onclick="toggleService('delivery')">توصيل / تيك واي</button>
+            </div>
+
+            <div id="dineInForm" class="order-form hidden">
+                <label>رقم الطاولة الحالية</label>
+                <select id="tableNumber" class="luxury-input"></select>
+            </div>
+
+            <div id="pickupForm" class="order-form hidden">
+                <label>الاسم</label>
+                <input type="text" id="customerName" class="luxury-input" placeholder="الاسم ثلاثي">
+                
+                <label>رقم الهاتف</label>
+                <input type="tel" id="customerPhone" class="luxury-input" placeholder="رقم واتساب للتواصل">
+                
+                <label>نوع الصالة</label>
+                <select id="hallType" class="luxury-input">
+                    <option value="الصالة الأولى">الصالة الأولى</option>
+                    <option value="الصالة الثانية">الصالة الثانية</option>
+                </select>
+                
+                <label>عدد الأفراد</label>
+                <input type="number" id="guestsCount" class="luxury-input" placeholder="عدد الأشخاص" min="1">
+
+                <label>وقت الوصول *</label> 
+                <input type="time" id="arrivalTime" class="luxury-input">
+            </div>
+
+            <div id="deliveryForm" class="order-form hidden">
+                <label>الاسم</label>
+                <input type="text" id="deliveryName" class="luxury-input" placeholder="الاسم ثنائي">
+                
+                <label>رقم الهاتف</label>
+                <input type="tel" id="deliveryPhone" class="luxury-input" placeholder="رقم للتواصل">
+                
+                <label>العنوان بالتفصيل</label>
+                <textarea id="deliveryAddress" class="luxury-input" rows="2" placeholder="المنطقة، الشارع، رقم العمارة، الدور..."></textarea>
+            </div>
+
+            <label>ملاحظات خاصة</label>
+            <textarea id="orderNotes" class="luxury-input" rows="2" placeholder="أي تفاصيل إضافية للمطبخ..."></textarea>
+
+            <button class="whatsapp-btn" onclick="sendOrder()">
+                تأكيد الطلب <span class="icon">➤</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('multiCategoryGrid');
+            // ترتيب الأقسام: آيس كريم، حلويات، بيكري، إضافات
+            const targetIds = ['ice-cream', 'dessert', 'bakery', 'extras'];
+
+            if (grid && typeof menuData !== 'undefined') {
+                grid.innerHTML = '';
+
+                // ترتيب البيانات
+                const categories = targetIds
+                    .map(id => menuData.find(c => c.id === id))
+                    .filter(c => c !== undefined);
+
+                if (categories.length === 0) {
+                    grid.innerHTML = '<div class="text-center">لا توجد منتجات متاحة حالياً</div>';
+                    return;
+                }
+
+                categories.forEach(category => {
+                    const section = document.createElement('section');
+                    // إضافة ID للقسم
+                    section.id = category.id;
+                    section.className = 'category-section';
+                    section.innerHTML = `<div class="section-header"><h2 class="section-title">${category.title}</h2></div>`;
+
+                    const itemsGrid = document.createElement('div');
+                    itemsGrid.className = 'items-grid';
+
+                    category.items.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = `item-card ${item.available === false ? 'dimmed' : ''}`;
+
+                        let priceDisplay = `${item.price} EGP`;
+                        let sizesHtml = '';
+
+                        if (item.hasSize && item.available !== false) {
+                            const sizeKeys = Object.keys(item.sizes);
+                            priceDisplay = `<span id="price-${item.id}">${item.sizes[sizeKeys[0]]} EGP</span>`;
+
+                            sizesHtml = `<div class="size-selector">` +
+                                sizeKeys.map((size, idx) => `
+                                    <button class="size-btn ${idx === 0 ? 'active' : ''}" 
+                                        onclick="changeSize(this, ${item.id}, ${item.sizes[size]}, '${size}')">
+                                        ${size}
+                                    </button>
+                                `).join('') + `</div>`;
+                        }
+
+                        card.innerHTML = `
+                            <div class="card-image-wrapper">
+                                <img src="${item.image}" class="item-img" loading="lazy" alt="${item.name}" 
+                                     onerror="this.src='assets/images/ui/logo.png'">
+                            </div>
+                            <div class="item-content">
+                                <div class="item-header-row">
+                                    <h3 class="item-name">${item.name}</h3>
+                                    <div class="item-price">${priceDisplay}</div>
+                                </div>
+                                ${sizesHtml}
+                                <button class="add-to-cart-btn ${item.available === false ? 'disabled' : ''}" 
+                                        onclick="addToCart(${item.id}, '${category.id}')" 
+                                        ${item.available === false ? 'disabled' : ''}>
+                                    ${item.available === false ? 'غير متوفر' : 'إضافة'}
+                                </button>
+                            </div>
+                        `;
+                        itemsGrid.appendChild(card);
+                    });
+
+                    section.appendChild(itemsGrid);
+                    grid.appendChild(section);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

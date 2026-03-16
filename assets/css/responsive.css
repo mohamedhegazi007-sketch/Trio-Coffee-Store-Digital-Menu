@@ -1,0 +1,88 @@
+/* =========================================
+   تحديث التجاوب لمنتجات TRIO (Luxury Grid)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* 1. جعل المنتجات تظهر في عمودين (2 items per row) */
+    .items-grid {
+        grid-template-columns: 1fr 1fr !important; 
+        gap: 12px !important;
+        padding: 0 10px !important;
+    }
+
+    /* 2. تحويل الكارت ليكون عمودي (الصورة فوق النص) */
+    .item-card {
+        display: flex;
+        flex-direction: column !important;
+        height: 100%;
+        min-height: auto;
+        border-radius: 12px;
+    }
+
+    /* 3. ضبط مساحة الصورة */
+    .card-image-wrapper {
+        width: 100% !important;
+        height: 140px !important; /* ارتفاع مناسب للصورة فوق */
+    }
+
+    .item-img {
+        object-fit: cover;
+    }
+
+    /* 4. تنسيق المحتوى الداخلي */
+    .item-content {
+        padding: 12px 8px !important;
+        text-align: center;
+    }
+
+    .item-header-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 5px;
+    }
+
+    .item-name {
+        font-size: 0.95rem !important;
+        height: 2.4em; /* لتوحيد الارتفاع حتى لو الاسم طويل */
+        overflow: hidden;
+    }
+
+    .item-price {
+        font-size: 1rem !important;
+        color: var(--brand-primary) !important;
+        font-weight: 900;
+    }
+
+    /* 5. ضبط أزرار المقاسات */
+    .size-selector {
+        justify-content: center;
+        margin: 8px 0 !important;
+        gap: 4px;
+    }
+
+    .size-btn {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* 6. تحسين زر الإضافة */
+    .add-to-cart-btn {
+        padding: 8px !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+        margin-top: 5px;
+    }
+
+    /* إخفاء الوصف في الموبايل لتقليل الزحمة */
+    .item-desc {
+        display: none !important;
+    }
+}
+
+/* للموبايلات الصغيرة جداً (أقل من 360px) */
+@media (max-width: 360px) {
+    .items-grid {
+        grid-template-columns: 1fr 1fr !important; /* نتمسك بالعمودين */
+        gap: 8px !important;
+    }
+}
